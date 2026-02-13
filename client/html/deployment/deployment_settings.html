@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ajout d'un compte FTP - HostingPlatform</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <style type="text/tailwindcss">
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-r-2 border-primary;
+            }
+            .sidebar-item {
+                @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+            }
+            .tab-active {
+                @apply border-b-2 border-primary text-primary font-semibold;
+            }
+            .tab-inactive {
+                @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+            }
+            .modern-scrollbar::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            .modern-scrollbar::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            
+            .modern-scrollbar::-webkit-scrollbar-thumb {
+                background: #2962CC;
+                border-radius: 10px;
+                transition: background 0.3s ease;
+            }
+            
+            .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+                background: #1e4a99;
+            }
+            
+            /* Pour Firefox */
+            .modern-scrollbar {
+                scrollbar-width: thin;
+                scrollbar-color: #2962CC transparent;
+            }
+        </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/system_health.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../domains/domain_management.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <p class="text-sm font-semibold tracking-wide">Domaines</p>
+        </div></a>
+        <a href="../deployment/application_deployment.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+            <p class="text-sm font-semibold tracking-wide">FTP</p>
+        </div></a>
+        <a href="../database/management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">database</span>
+            <p class="text-sm font-semibold tracking-wide">Base de donnée</p>
+        </div></a>
+        <a href="../email/email_accounts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <p class="text-sm font-semibold tracking-wide">Email</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../tools/terminal_&_phpmyadmin.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Outils</p>
+        </div></a>
+        <a href="../support/doc_&_healp.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">help_center</span>
+            <p class="text-sm font-semibold tracking-wide">Support</p>
+        </div></a>
+        <a href="../profil/profil.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <p class="text-sm font-semibold tracking-wide">Profil</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../git.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-slate-200 dark:border-slate-800 pl-4">
+                    <a href="../profil/profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Client User</p>
+                                    <p class="text-[10px] text-slate-500">Standard Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    CU
+                                </div>
+                        </a>
+                        <a href="../../../index.html"><button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="application_deployment.html" class="py-3 px-1 text-sm font-medium tab-inactive">Vue d'ensemble</a>
+            <a href="deployment_settings.html" class="py-3 px-1 text-sm font-medium tab-active">Ajout d'un compte FTP</a>
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+
+<!-- Content Body -->
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+
+    <!-- Page Heading -->
+    <div class="py-8 border-b border-slate-200 dark:border-[#3b4554]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap justify-between items-end gap-3">
+                <div class="flex flex-col gap-3">
+                    <h1 class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-tight">Ajouter un compte FTP</h1>
+                    <p class="text-slate-500 dark:text-[#9ca8ba] text-base font-normal leading-normal">Créez un nouveau compte FTP pour accéder à vos fichiers en toute sécurité.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FTP Account Form Section -->
+    <section class="max-w-6xl mx-auto mt-8">
+        <div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-[#3b4554] rounded-xl p-8">
+            <h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight mb-6">Données du compte FTP</h2>
+            
+            <form id="ftp-form" class="space-y-6">
+                <!-- Type de domaine -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Type de domaine</label>
+                    <select id="domain-type" class="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                        <option value="">Sélectionner un type</option>
+                        <option value="domain">Domaine principal</option>
+                        <option value="subdomain">Sous-domaine</option>
+                        <option value="alias">Alias de domaine</option>
+                    </select>
+                </div>
+
+                <!-- Domaine -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Domaine</label>
+                    <select id="domain" class="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+                        <option value="">Sélectionner un domaine</option>
+                        <option value="test.com">test.com</option>
+                        <option value="example.com">example.com</option>
+                        <option value="mysite.net">mysite.net</option>
+                    </select>
+                </div>
+
+                <!-- Nom d'utilisateur -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Nom d'utilisateur</label>
+                    <div class="flex items-center gap-2">
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="Nom d'utilisateur"
+                            class="flex-1 bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                        />
+                        <span class="text-slate-500 dark:text-[#9ca8ba] text-sm font-medium">@</span>
+                        <span id="domain-display" class="text-slate-700 dark:text-slate-300 text-sm font-medium">test.com</span>
+                    </div>
+                </div>
+
+                <!-- Mot de passe -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Mot de passe</label>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                placeholder="Entrez le mot de passe"
+                                class="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 pr-12 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                            />
+                            <button 
+                                type="button" 
+                                id="toggle-password"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                            >
+                                <span class="material-symbols-outlined text-xl">visibility</span>
+                            </button>
+                        </div>
+                        <button 
+                            type="button"
+                            id="generate-password"
+                            class="bg-slate-200 dark:bg-[#282f39] text-slate-800 dark:text-white px-5 py-3 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-[#343e4b] transition-colors whitespace-nowrap"
+                        >
+                            Générer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirmation du mot de passe -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Confirmation du mot de passe</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password-confirm" 
+                            placeholder="Confirmez le mot de passe"
+                            class="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 pr-12 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                        />
+                        <button 
+                            type="button" 
+                            id="toggle-password-confirm"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-xl">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Répertoire d'accueil -->
+                <div>
+                    <label class="block text-slate-700 dark:text-white text-sm font-semibold mb-2">Répertoire d'accueil</label>
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="home-directory" 
+                            placeholder="/home/user/public_html"
+                            class="flex-1 bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-[#3b4554] rounded-lg px-4 py-3 text-sm text-slate-700 dark:text-slate-300 focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                        />
+                        <button 
+                            type="button"
+                            id="choose-folder"
+                            class="bg-slate-200 dark:bg-[#282f39] text-slate-800 dark:text-white px-5 py-3 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-[#343e4b] transition-colors whitespace-nowrap flex items-center gap-2"
+                        >
+                            <span class="material-symbols-outlined text-lg">folder_open</span>
+                            Choisir le dossier
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4 pt-4">
+                    <button 
+                        type="submit"
+                        class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-bold text-sm shadow-sm transition-colors"
+                    >
+                        Ajouter
+                    </button>
+                    <button 
+                        type="button"
+                        id="cancel-btn"
+                        class="bg-slate-200 dark:bg-[#282f39] text-slate-800 dark:text-white px-6 py-3 rounded-lg text-sm font-bold hover:bg-slate-300 dark:hover:bg-[#343e4b] transition-colors"
+                    >
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FTP Accounts List Section -->
+    <section class="max-w-6xl mx-auto mt-8 mb-8">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">Comptes FTP existants</h2>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-slate-500 dark:text-[#9ca8ba]">Total: <span class="font-bold text-slate-900 dark:text-white">3</span></span>
+            </div>
+        </div>
+        
+        <div class="@container">
+            <div class="flex overflow-hidden rounded-xl border border-slate-200 dark:border-[#3b4554] bg-white dark:bg-[#111418]">
+                <table class="flex-1 w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-[#1b2027] border-b border-slate-200 dark:border-[#3b4554]">
+                            <th class="px-6 py-4 text-slate-700 dark:text-white text-sm font-semibold">Nom d'utilisateur</th>
+                            <th class="px-6 py-4 text-slate-700 dark:text-white text-sm font-semibold">Domaine</th>
+                            <th class="px-6 py-4 text-slate-700 dark:text-white text-sm font-semibold">Répertoire</th>
+                            <th class="px-6 py-4 text-slate-700 dark:text-white text-sm font-semibold">Créé le</th>
+                            <th class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm font-semibold text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ftp-accounts-list">
+                        <tr class="border-b border-slate-100 dark:border-[#3b4554]">
+                            <td class="px-6 py-4 text-slate-900 dark:text-white text-sm font-medium">admin@test.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">test.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm font-mono">/home/test/public_html</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">Jan 15, 2025</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button class="text-primary hover:text-primary/80 text-sm font-bold">Modifier</button>
+                                    <button class="text-red-500 hover:text-red-600 text-sm font-bold">Supprimer</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 dark:border-[#3b4554]">
+                            <td class="px-6 py-4 text-slate-900 dark:text-white text-sm font-medium">uploads@test.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">test.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm font-mono">/home/test/uploads</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">Jan 20, 2025</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button class="text-primary hover:text-primary/80 text-sm font-bold">Modifier</button>
+                                    <button class="text-red-500 hover:text-red-600 text-sm font-bold">Supprimer</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-slate-100 dark:border-[#3b4554]">
+                            <td class="px-6 py-4 text-slate-900 dark:text-white text-sm font-medium">backup@example.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">example.com</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm font-mono">/home/example/backups</td>
+                            <td class="px-6 py-4 text-slate-500 dark:text-[#9ca8ba] text-sm">Jan 25, 2025</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex items-center justify-end gap-2">
+                                    <button class="text-primary hover:text-primary/80 text-sm font-bold">Modifier</button>
+                                    <button class="text-red-500 hover:text-red-600 text-sm font-bold">Supprimer</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+</main>
+</div>
+
+<script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+
+    // Password visibility toggle
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    
+    togglePassword.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        togglePassword.querySelector('.material-symbols-outlined').textContent = 
+            type === 'password' ? 'visibility' : 'visibility_off';
+    });
+
+    const togglePasswordConfirm = document.getElementById('toggle-password-confirm');
+    const passwordConfirmInput = document.getElementById('password-confirm');
+    
+    togglePasswordConfirm.addEventListener('click', () => {
+        const type = passwordConfirmInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordConfirmInput.setAttribute('type', type);
+        togglePasswordConfirm.querySelector('.material-symbols-outlined').textContent = 
+            type === 'password' ? 'visibility' : 'visibility_off';
+    });
+
+    // Generate password
+    document.getElementById('generate-password').addEventListener('click', () => {
+        const length = 16;
+        const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
+        let password = "";
+        for (let i = 0; i < length; i++) {
+            password += charset.charAt(Math.floor(Math.random() * charset.length));
+        }
+        passwordInput.value = password;
+        passwordConfirmInput.value = password;
+    });
+
+    // Update domain display
+    document.getElementById('domain').addEventListener('change', (e) => {
+        document.getElementById('domain-display').textContent = e.target.value || 'test.com';
+    });
+
+    // Form submission
+    document.getElementById('ftp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const domainType = document.getElementById('domain-type').value;
+        const domain = document.getElementById('domain').value;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const passwordConfirm = document.getElementById('password-confirm').value;
+        const homeDirectory = document.getElementById('home-directory').value;
+
+        // Basic validation
+        if (!domainType || !domain || !username || !password || !passwordConfirm || !homeDirectory) {
+            alert('Veuillez remplir tous les champs');
+            return;
+        }
+
+        if (password !== passwordConfirm) {
+            alert('Les mots de passe ne correspondent pas');
+            return;
+        }
+
+        // Here you would typically send the data to your backend
+        alert('Compte FTP créé avec succès!');
+        
+        // Reset form
+        e.target.reset();
+        document.getElementById('domain-display').textContent = 'test.com';
+    });
+
+    // Cancel button
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+        if (confirm('Voulez-vous vraiment annuler? Toutes les modifications seront perdues.')) {
+            document.getElementById('ftp-form').reset();
+            document.getElementById('domain-display').textContent = 'test.com';
+        }
+    });
+
+    // Choose folder button (placeholder functionality)
+    document.getElementById('choose-folder').addEventListener('click', () => {
+        alert('Fonctionnalité de sélection de dossier - À implémenter avec un explorateur de fichiers');
+    });
+</script>
+
+</body>
+</html>

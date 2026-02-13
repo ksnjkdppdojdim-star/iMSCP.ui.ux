@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Security: Backup Integrity</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                        "card-dark": "#1a212c",
+                        "border-dark": "#2d3748"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/announcements.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../domains/domain_management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <p class="text-sm font-semibold tracking-wide">Domains</p>
+        </div></a>
+        <a href="../websites/sites_overview.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">language</span>
+            <p class="text-sm font-semibold tracking-wide">Websites</p>
+        </div></a>
+        <a href="../email/email_accounts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <p class="text-sm font-semibold tracking-wide">Email</p>
+        </div></a>
+        <a href="../database/management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">database</span>
+            <p class="text-sm font-semibold tracking-wide">Databases</p>
+        </div></a>
+        <a href="../files/files_browser.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">folder_open</span>
+            <p class="text-sm font-semibold tracking-wide">File Manager</p>
+        </div></a>
+        <a href="../deployment/application_deployment.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+            <p class="text-sm font-semibold tracking-wide">Deployement</p>
+        </div></a>
+        <a href="../security/firewall_management.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <p class="text-sm font-semibold tracking-wide">Security</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../settings/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <p class="text-sm font-semibold tracking-wide">Settings</p>
+        </div></a>
+        <a href="../tools/terminal_&_phpmyadmin.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Tools</p>
+        </div></a>
+        <a href="../support/doc_&_healp.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">help_center</span>
+            <p class="text-sm font-semibold tracking-wide">Support</p>
+        </div></a>
+        <a href="../marketplace/applications_store.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <p class="text-sm font-semibold tracking-wide">Marketplace</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../sec.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-slate-200 dark:border-slate-800 pl-4">
+                    <a href="../profil/profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Client User</p>
+                                    <p class="text-[10px] text-slate-500">Standard Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    CU
+                                </div>
+                        </a>
+                        <a href="../../../index.html"><button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+                <a href="firewall_management.html" class="py-3 px-1 text-sm font-medium tab-inactive">Firewall</a>
+                <a href="ssl.html" class="py-3 px-1 text-sm font-medium tab-inactive">SSL/TLS</a>
+                <a href="access_control.html" class="py-3 px-1 text-sm font-medium tab-inactive">Access Control</a>
+                <a href="scanning.html" class="py-3 px-1 text-sm font-medium tab-inactive">Scanning</a>
+                <a href="intrusion_detection.html" class="py-3 px-1 text-sm font-medium tab-inactive">Intrusion</a>
+                <a href="backup_integrity.html" class="py-3 px-1 text-sm font-medium tab-active">Backup Sec</a>
+                <a href="event_logs_&_audit.html" class="py-3 px-1 text-sm font-medium tab-inactive">Logs</a>
+                <a href="settings.html" class="py-3 px-1 text-sm font-medium tab-inactive">Settings</a>
+            </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+<!-- Page Content -->
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+<div class="flex-1 min-w-[300px]">
+<h1 class="text-3xl font-black tracking-tight mb-2">Backup Security &amp; Integrity</h1>
+<p class="text-slate-500 dark:text-slate-400">Manage encryption, offsite storage, and automated recovery testing protocols.</p>
+</div>
+<button class="bg-primary hover:bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold text-sm transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">play_arrow</span>
+                    Run Integrity Check
+                </button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Encryption Status</p>
+<span class="material-symbols-outlined text-primary">encrypted</span>
+</div>
+<p class="text-2xl font-bold">AES-256 Active</p>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-green-500 font-bold uppercase">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+                        Verified
+                    </div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Last Verified Backup</p>
+<span class="material-symbols-outlined text-primary">update</span>
+</div>
+<p class="text-2xl font-bold">2 hours ago</p>
+<div class="mt-2 flex items-center gap-1 text-[10px] text-slate-400 font-bold uppercase">
+                        Daily Schedule: 02:00 UTC
+                    </div>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Storage Health</p>
+<span class="material-symbols-outlined text-primary">health_metrics</span>
+</div>
+<p class="text-2xl font-bold">99.9% Integrity</p>
+<div class="mt-2 w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[99.9%]"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Encrypted Backups Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">lock</span>
+<h2 class="text-xl font-bold">Encryption &amp; Key Management</h2>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-semibold mb-1">Primary Backup Key</p>
+<p class="text-xs text-slate-500 font-mono">key_8293...a92f</p>
+</div>
+<span class="bg-green-500/10 text-green-500 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Active</span>
+</div>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<span class="text-sm">Rotate Keys (90 days)</span>
+<button class="text-primary text-xs font-bold hover:underline">Enable</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<span class="text-sm">Hardware Security Module (HSM)</span>
+<span class="text-xs text-slate-400">Not Configured</span>
+</div>
+</div>
+<div class="p-4 bg-slate-100/50 dark:bg-slate-800/20">
+<button class="w-full py-2 text-sm font-semibold border border-slate-200 dark:border-border-dark rounded-lg hover:bg-white dark:hover:bg-slate-700 transition-colors">
+                                Access Vault Settings
+                            </button>
+</div>
+</div>
+</section>
+<!-- Offsite Backups Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+<h2 class="text-xl font-bold">Offsite Backup Destinations</h2>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark p-6">
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 border border-slate-200 dark:border-border-dark rounded-lg bg-slate-50 dark:bg-slate-800/30">
+<div class="w-10 h-10 bg-orange-100 dark:bg-orange-500/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 dark:text-orange-400">cloud</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Amazon S3 Glacier</p>
+<p class="text-xs text-slate-500">us-east-1-archive-01</p>
+</div>
+<span class="text-[10px] font-bold text-green-500 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span> CONNECTED
+                                </span>
+</div>
+<div class="flex items-center gap-4 p-4 border border-slate-200 dark:border-border-dark rounded-lg bg-slate-50 dark:bg-slate-800/30">
+<div class="w-10 h-10 bg-blue-100 dark:bg-blue-500/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400">storage</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Google Cloud Storage</p>
+<p class="text-xs text-slate-500">Not configured</p>
+</div>
+<button class="text-primary text-xs font-bold">Setup</button>
+</div>
+<button class="w-full py-3 border-2 border-dashed border-slate-200 dark:border-border-dark rounded-xl flex items-center justify-center gap-2 text-slate-500 hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="text-sm font-bold">Add Destination</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Backup Versioning & Recovery Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">history</span>
+<h2 class="text-xl font-bold">Versioning &amp; Disaster Recovery</h2>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark p-6">
+<div class="space-y-6">
+<div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Retention Policy</h4>
+<div class="flex justify-between items-center text-sm">
+<span>Daily Backups</span>
+<span class="font-bold">30 Days</span>
+</div>
+<div class="flex justify-between items-center text-sm mt-2">
+<span>Monthly Archives</span>
+<span class="font-bold">12 Months</span>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-border-dark">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Disaster Recovery Plan</h4>
+<div class="bg-primary/5 border border-primary/20 p-4 rounded-lg">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">assignment</span>
+<p class="text-sm font-bold">Automated RTO/RPO Protocol</p>
+</div>
+<p class="text-xs text-slate-500 leading-relaxed mb-3">Current Plan: High Availability with Regional Failover. Target RTO: 4 hours. Target RPO: 15 minutes.</p>
+<button class="text-primary text-xs font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                                        View Full DR Document <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Backup Testing Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">biotech</span>
+<h2 class="text-xl font-bold">Automated Backup Testing</h2>
+</div>
+<div class="bg-white dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Test Date</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Dataset</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+<tr>
+<td class="px-6 py-4 text-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Core DB Cluster</td>
+<td class="px-6 py-4">
+<span class="bg-green-500/10 text-green-500 text-[10px] px-2 py-1 rounded font-bold uppercase">Success</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm">Oct 23, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">App Assets S3</td>
+<td class="px-6 py-4">
+<span class="bg-green-500/10 text-green-500 text-[10px] px-2 py-1 rounded font-bold uppercase">Success</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm">Oct 22, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">User Configs</td>
+<td class="px-6 py-4">
+<span class="bg-green-500/10 text-green-500 text-[10px] px-2 py-1 rounded font-bold uppercase">Success</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 text-center border-t border-slate-100 dark:border-border-dark">
+<button class="text-xs font-bold text-slate-500 hover:text-primary transition-colors">
+                                Download Detailed Reports (PDF)
+                            </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace: Themes &amp; Templates</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .template-card:hover .preview-overlay {
+            opacity: 1;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/announcements.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../domains/domain_management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <p class="text-sm font-semibold tracking-wide">Domains</p>
+        </div></a>
+        <a href="../websites/sites_overview.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">language</span>
+            <p class="text-sm font-semibold tracking-wide">Websites</p>
+        </div></a>
+        <a href="../email/email_accounts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <p class="text-sm font-semibold tracking-wide">Email</p>
+        </div></a>
+        <a href="../database/management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">database</span>
+            <p class="text-sm font-semibold tracking-wide">Databases</p>
+        </div></a>
+        <a href="../files/files_browser.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">folder_open</span>
+            <p class="text-sm font-semibold tracking-wide">File Manager</p>
+        </div></a>
+        <a href="../deployment/application_deployment.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+            <p class="text-sm font-semibold tracking-wide">Deployement</p>
+        </div></a>
+        <a href="../security/firewall_management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <p class="text-sm font-semibold tracking-wide">Security</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../settings/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <p class="text-sm font-semibold tracking-wide">Settings</p>
+        </div></a>
+        <a href="../tools/terminal_&_phpmyadmin.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Tools</p>
+        </div></a>
+        <a href="../support/doc_&_healp.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">help_center</span>
+            <p class="text-sm font-semibold tracking-wide">Support</p>
+        </div></a>
+        <a href="../marketplace/applications_store.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <p class="text-sm font-semibold tracking-wide">Marketplace</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../store.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-slate-200 dark:border-slate-800 pl-4">
+                    <a href="../profil/profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Client User</p>
+                                    <p class="text-[10px] text-slate-500">Standard Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    CU
+                                </div>
+                        </a>
+                        <a href="../../../index.html"><button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="applications_store.html" class="py-3 px-1 text-sm font-medium tab-inactive">Applications Store</a>
+            <a href="themes_&_templates.html" class="py-3 px-1 text-sm font-medium tab-active">Themes &amp; Templates</a>
+            <a href="plugins_&_extensions.html" class="py-3 px-1 text-sm font-medium tab-inactive">Plugins &amp; Extensions</a>
+            <a href="professional_services.html" class="py-3 px-1 text-sm font-medium tab-inactive">Professional Services</a>
+            <a href="developer_resources.html" class="py-3 px-1 text-sm font-medium tab-inactive">Developer Resources</a>
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+<!-- Headline -->
+<div class="mb-6">
+<h1 class="text-[#111418] dark:text-white tracking-light text-[32px] font-bold leading-tight">Themes &amp; Templates</h1>
+<p class="text-[#60718a] mt-1">Browse high-quality designs for your next web project or server interface.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-3 mb-8 items-center">
+<div class="flex gap-3 flex-wrap">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">All Styles</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 border border-primary/20 px-4 text-primary">
+<p class="text-sm font-medium">Minimalist</p>
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">Corporate</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">Portfolio</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+</div>
+<div class="w-px h-6 bg-gray-300 dark:bg-gray-700 mx-2"></div>
+<div class="flex gap-3 flex-wrap">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">Platform: All</p>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">WordPress</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<p class="text-sm font-medium">HTML5</p>
+</button>
+</div>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-xs text-gray-500">Sort by:</span>
+<select class="text-sm border-none bg-transparent focus:ring-0 cursor-pointer font-semibold">
+<option>Popularity</option>
+<option>Newest</option>
+<option>Price: Low to High</option>
+</select>
+</div>
+</div>
+<!-- Template Gallery -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="Sleek modern minimalist dashboard design" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Sleek modern minimalist dashboard design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClK7LU3RZ7k0jsJVWGbAbf6icV1EHcSahYdOAqMPQZjikp69J8xqX1LgJoVGje7kn88IQFKqw7N_tI5PPDTVhiM_dbfu74jRcLOONAAqPq-MjpenhlvxdQyU1EajgKIzA3XoprRTq9kAkVMjqbDOoTVbycGOCXuTKP3pY_X7ur4favdPmw0cAtp80T-lqYqXW69RNO2-o37ZlacgToKpGqTjrt77uVL-Yp0MmrFPLZ0PmXpnT-zIH2NOWRmZLJsPbdiecgzvSCdQ"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Nexus Admin Dashboard</h3>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-lg">$49.00</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> React
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 4.9 (128)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Add to Cart</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="Clean white portfolio website template" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Clean white portfolio website template" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF1XQm2leLhH5F0np0c15oagB7l6T38P-iG3JxJvlWFC02kq4424YAp9i84j93IROHCdg831K3xunX8aF1hpsGLIuLiutxXvt6e-7BDdb-CJ0SQ6q1aZ1w1DRMvEWdcwcLQ-_BhdDzM-ul529azN-Hu0qX39kpzI7Z5Rha_hYN1KVz0T1z932abpt4FCXshRbFoRzjXY5py0MVw1A7cpR_QVMnj_vVzMpi5uisiINFNdM_LMVbv0sKJf-5_n-M_XGkLM1QilQhsw"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Pure Minimal Portfolio</h3>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-lg">$29.00</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> WordPress
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 4.7 (85)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Add to Cart</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="Corporate data analytics interface design" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Corporate data analytics interface design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDez3CfU-0X3FStkSbyT5l5GfY47iVYbX_hHshTrl6o_A1pnIQVv1VDEdPcpKK-blBF2mxLm9XL4LBsmT2mK3FwlPcE6ze4CfmW0JpoD3CRsc7glHTwcXInA7LnXB2XebNLfTn7HVKf56_dOsuWl4U53LmokEgbzqhsQBXRqDcD-TGvq4La2xFwIwVc5PcW5J-1ZA3uAHH_SjhAyC5EVh0AhSVc4Jw25njTptpNhkQI74-g6cMmL7x98HUgj5u3yKELdhUXpEtFLQ"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Insight Analytics Pro</h3>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-lg">$79.00</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> HTML5
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 5.0 (214)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Add to Cart</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="E-commerce shopping interface UI kit" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="E-commerce shopping interface UI kit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYAZkQzMrRxu-Hr68dACO0Ive4pQoJfr60vll2RSuKqa-HXzJyoFSai4flwqEXgtOCKzeTULI5NHAXwAaDcfXAOghZ6sY8IYVcVVLeBk2VUoUAUx5AJcJempRYp6-a0iRUu_eJUx6rDtROyijN8zUUcfVG8JBrxggYwTtUqwgDjpa4ZdCA3DrvcNqN2j2UuSR1tOIYiF7eb7fTkldCx_puQKD-3nnbpmXqfttQyvX5_oTmL9Y8V8UlvmBTwX_Tgu9rvPVRm5IJGQ"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Vanguard E-com UI</h3>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-lg">$35.00</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> HTML5
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 4.8 (56)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Add to Cart</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="Tech startup landing page design" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Tech startup landing page design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABN_RDsCJmqcQm2xISk9-9hZLEbcWp8s18dMP9hPmIPS8xny_T29P0_hxOtDTQDHKfucYTD-CwMRpyjQD32Vni7yXDwwTxohJ06frig2V-VQ3LTLXEGIXxahw5fVApCnuTHnUqVZXxAsM1S1SGITFdT4mAXjBgkZ0savlajk2HxwyKVJ5FYaglZLJRZzzi9nZmxnVYaajPOGHrvCEVM5GDexl9hk0I5caQNaEBfjpyhuwrirW681jHjn0sHqugahGmfdx6rgHd6w"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Stratum Startup Landing</h3>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-lg">$19.00</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> WordPress
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 4.6 (42)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Add to Cart</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="template-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 dark:border-gray-700">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img alt="Creative agency dark mode website" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Creative agency dark mode website" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7dW6eS_zpb1_zDWr9rwdn9NlNe0bSEZ5BW_qk0ZF1YyPaCp4piyZd75A2Y_PK8cOUWizImUzZ5EggXFzxtLTLFSlFt4763YWG91x2h2V2LipFv094QC1amfDHg-vuagqv4smLcoIJ20L18RpwZ1Ks63d_CLaAseRAyjNzOk-bN6a_3xqhfqyvYje7KoK0AJjJx4B1WxPvFJQ1n6z_GyYsKVkjuJh9iSjd-UtiLbmA85qBhFTAS0nb3qdZ7kJ9_uxs30rB-R6GpA"/>
+<div class="preview-overlay absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity duration-300">
+<button class="bg-white text-[#111418] px-6 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">visibility</span> Live Preview
+                                </button>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg">Dark Matter Agency</h3>
+<span class="bg-gray-100 dark:bg-gray-700 text-[#111418] dark:text-white text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+                                    FREE
+                                </span>
+</div>
+<div class="flex items-center gap-4 text-sm text-[#60718a] mb-4">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">grid_view</span> HTML5
+                                </span>
+<span class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span> 4.9 (310)
+                                </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white py-2 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Download Now</button>
+<button class="w-10 flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Pagination -->
+<div class="mt-12 flex justify-center pb-12">
+<nav class="flex gap-1">
+<button class="size-10 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 font-medium">2</button>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 font-medium">3</button>
+<span class="size-10 flex items-center justify-center text-gray-400">...</span>
+<button class="size-10 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 font-medium">12</button>
+<button class="size-10 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

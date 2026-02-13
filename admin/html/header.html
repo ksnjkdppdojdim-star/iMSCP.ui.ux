@@ -1,0 +1,117 @@
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../dash.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">Admin User</p>
+                        <p class="text-[10px] text-slate-500">Root Access</p>
+                    </div>
+                    <a href="../profil/profil.html"><div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">AU</div></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="announcements.html" class="py-3 px-1 text-sm font-medium tab-inactive">Announcements</a>
+            <a href="system_health.html" class="py-3 px-1 text-sm font-medium tab-active">System Health</a>
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>

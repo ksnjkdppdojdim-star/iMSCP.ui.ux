@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Profile | Refonte</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "status-green": "#0DCC6D",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: { "display": ["Inter"] },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .sidebar-item-active { @apply bg-primary/10 text-primary border-l-2 border-primary; }
+        .sidebar-item { @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors; }
+        .input-field { @apply w-full px-4 py-2 bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:ring-2 focus:ring-primary outline-none transition-all; }
+        .tab-btn { @apply px-6 py-3 text-sm font-semibold border-b-2 transition-all cursor-pointer; }
+        .tab-btn.active { @apply border-primary text-primary; }
+        .tab-btn.inactive { @apply border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-white; }
+        .section-content { display: none; }
+        .section-content.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+
+    <div class="flex h-screen">
+        <!-- SideBar -->
+        <aside id="sidebar"
+            class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <!-- Header (fixe) -->
+            <div class="p-6 shrink-0">
+                <div class="flex gap-3 items-center">
+                    <img src="../icon.png" alt="Icône" class="w-auto h-8">
+                    <div class="flex flex-col">
+                        <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                        <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">
+                            Pro Panel</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation (scrollable) -->
+            <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+                <a href="../dashboard/dashoard.html">
+                    <div class="sidebar-item ">
+                        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                        <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+                    </div>
+                </a>
+                <a href="../pages/users.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">people</span>
+                        <p class="text-sm font-semibold tracking-wide">Clients</p>
+                    </div>
+                </a>
+                <a href="../pages/plans.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">language</span>
+                        <p class="text-sm font-semibold tracking-wide">Plans</p>
+                    </div>
+                </a>
+                <a href="../pages/statistique.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">query_stats</span>
+                        <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+                    </div>
+                </a>
+                <a href="../ticket/applications_store.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">help_center</span>
+                        <p class="text-sm font-semibold tracking-wide">Tickets</p>
+                    </div>
+                </a>
+                <a href="../profil/profil.html">
+                    <div class="sidebar-item sidebar-item-active">
+                        <span class="material-symbols-outlined text-[20px]">person</span>
+                        <p class="text-sm font-semibold tracking-wide">Profil</p>
+                    </div>
+                </a>
+            </nav>
+
+            <!-- Footer User (fixe) -->
+            <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+                <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+                    <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-sm">person</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold truncate">iMSCP</p>
+                        <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                        <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+        <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden">
+            <header
+                class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+                <div class="flex items-center justify-between px-2 py-4">
+                    <button id="mobile-menu-toggle"
+                        class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+                        <img src="../dash.png" alt="Icône"
+                            class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+                        <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="relative w-80 hidden md:block">
+                            <span
+                                class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                            <input
+                                class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all"
+                                placeholder="Search account..." type="text" />
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button
+                                class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                <span class="material-symbols-outlined">notifications</span>
+                            </button>
+                            <div class="relative group">
+                                <button id="theme-toggle"
+                                    class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                    <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                                </button>
+                                <div id="theme-menu"
+                                    class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                                    <button onclick="setTheme('light')"
+                                        class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">light_mode</span>
+                                        <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                                    </button>
+                                    <button onclick="setTheme('dark')"
+                                        class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">dark_mode</span>
+                                        <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                                    </button>
+                                    <button onclick="setTheme('auto')"
+                                        class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">contrast</span>
+                                        <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <a href="profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Reseller User</p>
+                                    <p class="text-[10px] text-slate-500">Premium Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    RU
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    const themeToggle = document.getElementById('theme-toggle');
+                    const themeMenu = document.getElementById('theme-menu');
+                    const themeIcon = document.getElementById('theme-icon');
+                    const html = document.documentElement;
+                    themeToggle.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        themeMenu.classList.toggle('hidden');
+                    });
+                    document.addEventListener('click', () => {
+                        themeMenu.classList.add('hidden');
+                    });
+                    themeMenu.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
+                    function setTheme(mode) {
+                        localStorage.setItem('theme', mode);
+                        if (mode === 'auto') {
+                            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                            if (prefersDark) {
+                                html.classList.add('dark');
+                                themeIcon.textContent = 'dark_mode';
+                            } else {
+                                html.classList.remove('dark');
+                                themeIcon.textContent = 'light_mode';
+                            }
+                        } else if (mode === 'dark') {
+                            html.classList.add('dark');
+                            themeIcon.textContent = 'dark_mode';
+                        } else {
+                            html.classList.remove('dark');
+                            themeIcon.textContent = 'light_mode';
+                        }
+                        themeMenu.classList.add('hidden');
+                    }
+                    const savedTheme = localStorage.getItem('theme') || 'auto';
+                    setTheme(savedTheme);
+                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                        if (localStorage.getItem('theme') === 'auto') {
+                            setTheme('auto');
+                        }
+                    });
+                </script>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+
+                <div
+                    class="mb-0 -mx-8 -mt-8 bg-white dark:bg-[#111827] flex gap-4">
+                    <button onclick="switchTab('personal')" id="btn-personal"
+                        class="tab-btn active whitespace-nowrap transition-colors">
+                        Informations Personnelles
+                    </button>
+
+                    <button onclick="switchTab('prefs')" id="btn-prefs"
+                        class="tab-btn inactive whitespace-nowrap transition-colors">
+                        Système & Design
+                    </button>
+                </div>
+
+
+                <div id="tab-personal" class="section-content active">
+                    <div class="flex-1 overflow-y-auto p-4 md:p-8">
+                        <div class="max-w-6xl mx-auto">
+
+                            <div class="mb-6">
+                                <h2 class="text-xl font-bold text-primary">Informations</h2>
+                                <p class="text-sm text-slate-500">Gérez vos informations personnelles et paramètres de
+                                    compte.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                                <div class="lg:col-span-4 space-y-6">
+                                    <div
+                                        class="bg-white dark:bg-[#161d2a] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm text-center">
+                                        <div class="relative inline-block mb-4">
+                                            <div
+                                                class="w-32 h-32 rounded-full bg-primary/20 flex items-center justify-center text-primary text-4xl font-bold border-4 border-white dark:border-[#161d2a] shadow-lg">
+                                                AU
+                                            </div>
+                                            <button
+                                                class="absolute bottom-1 right-1 bg-primary text-white p-2 rounded-full shadow-md hover:scale-110 transition-transform">
+                                                <span class="material-symbols-outlined text-sm">photo_camera</span>
+                                            </button>
+                                        </div>
+
+                                        <h3 class="text-2xl font-bold">Reseller User</h3>
+                                        <p class="text-slate-500 text-sm mb-4">admin@imscp.tech</p>
+                                        <span
+                                            class="bg-primary/10 text-primary text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Root
+                                            Access</span>
+
+                                        <div
+                                            class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-slate-500">Membre depuis</span>
+                                                <span class="font-semibold text-slate-900 dark:text-slate-200">Jan
+                                                    2024</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-slate-500">Dernière connexion</span>
+                                                <span
+                                                    class="font-semibold text-slate-900 dark:text-slate-200">Aujourd'hui</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm items-center">
+                                                <span class="text-slate-500">Statut</span>
+                                                <span class="flex items-center gap-1.5 text-status-green font-bold">
+                                                    <span
+                                                        class="size-2 rounded-full bg-status-green animate-pulse"></span>
+                                                    Actif
+                                                </span>
+                                            </div>
+                                            <a href="../../../index.html"><button
+                                                class="w-full bg-red-600/10 text-red-500 mt-5 border border-red-500/20 py-3 rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-red-600 hover:text-white transition-all">
+                                                Se Déconnecter
+                                            </button></a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-8 space-y-6">
+
+                                    <section
+                                        class="bg-white dark:bg-[#161d2a] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                                        <div
+                                            class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                                            <div>
+                                                <h4 class="font-bold text-lg">Informations personnelles</h4>
+                                                <p class="text-xs text-slate-500">Mettez à jour vos informations de
+                                                    profil
+                                                </p>
+                                            </div>
+                                            <button
+                                                class="text-primary text-sm font-bold hover:underline">Modifier</button>
+                                        </div>
+
+                                        <form class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Civilité</label>
+                                                <select class="input-field">
+                                                    <option>Monsieur</option>
+                                                    <option>Madame</option>
+                                                </select>
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">Nom
+                                                    d'utilisateur</label>
+                                                <input type="text" value="admin" class="input-field" readonly>
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Prénom</label>
+                                                <input type="text" value="Admin" class="input-field">
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Nom</label>
+                                                <input type="text" value="User" class="input-field">
+                                            </div>
+                                            <div class="space-y-1 md:col-span-2">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Email</label>
+                                                <input type="email" value="admin@imscp.tech" class="input-field">
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Ville</label>
+                                                <input type="text" value="Cotonou" class="input-field">
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Pays</label>
+                                                <input type="text" value="Benin" class="input-field">
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label class="text-xs font-bold text-slate-500 uppercase ml-1">Code
+                                                    Postal</label>
+                                                <input type="text" value="00229" class="input-field">
+                                            </div>
+                                            <div class="space-y-1">
+                                                <label
+                                                    class="text-xs font-bold text-slate-500 uppercase ml-1">Téléphone</label>
+                                                <input type="text" value="+229 00 00 00 00" class="input-field">
+                                            </div>
+                                        </form>
+                                    </section>
+
+                                    <section
+                                        class="bg-white dark:bg-[#161d2a] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                                        <div class="p-6 border-b border-slate-100 dark:border-slate-800">
+                                            <h4 class="font-bold text-lg flex items-center gap-2 text-red-500">
+                                                <span class="material-symbols-outlined">shield</span> Sécurité du compte
+                                            </h4>
+                                        </div>
+                                        <div class="p-6">
+                                            <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <div class="space-y-1">
+                                                    <label
+                                                        class="text-xs font-bold text-slate-500 uppercase ml-1">Nouveau
+                                                        mot de passe</label>
+                                                    <input type="password" placeholder="••••••••"
+                                                        class="input-field !bg-slate-100/50 dark:!bg-[#0b0f17]">
+                                                </div>
+                                                <div class="space-y-1">
+                                                    <label
+                                                        class="text-xs font-bold text-slate-500 uppercase ml-1">Confirmer</label>
+                                                    <input type="password" placeholder="••••••••"
+                                                        class="input-field !bg-slate-100/50 dark:!bg-[#0b0f17]">
+                                                </div>
+                                                <div class="md:col-span-2 pt-4">
+                                                    <button
+                                                        class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-bold text-sm transition-colors">
+                                                        Mettre à jour le mot de passe
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </section>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-prefs" class="section-content p-4 md:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <form method="post" action="language.php"
+                            class="bg-white dark:bg-[#1a222f] rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <h4 class="font-bold mb-4 flex items-center gap-2 text-blue-500"><span
+                                    class="material-symbols-outlined">language</span> Langue</h4>
+                            <label class="block text-xs font-bold text-slate-500 mb-1 uppercase">Sélectionner la
+                                Langue</label>
+                            <select name="def_language" class="input-field mb-4">
+                                <option value="fr_FR" selected>Français (Français)</option>
+                                <option value="en_US">English (English)</option>
+                                <option value="de_DE">Deutsch (German)</option>
+                                <option value="it_IT">Italiano (Italian)</option>
+                                <option value="pt_PT">Português (Portuguese)</option>
+                                <option value="es_ES">Español (Spanish)</option>
+                            </select>
+                            <button type="submit"
+                                class="bg-primary text-white px-6 py-2 rounded-lg font-bold text-sm">Appliquer</button>
+                        </form>
+
+                        <form method="post" action="layout.php" enctype="multipart/form-data"
+                            class="bg-white dark:bg-[#1a222f] rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <h4 class="font-bold mb-4 flex items-center gap-2 text-blue-500"><span
+                                    class="material-symbols-outlined">palette</span> Thème & Layout</h4>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div><label class="text-xs font-bold text-slate-500 uppercase">Thème</label>
+                                    <select name="theme" class="input-field">
+                                        <option value="default">Par Défaut</option>
+                                        <option value="modern">Moderne</option>
+                                    </select>
+                                </div>
+                                <div><label class="text-xs font-bold text-slate-500 uppercase">Couleur</label>
+                                    <select name="layoutColor" class="input-field">
+                                        <option value="blue">Bleu</option>
+                                        <option value="green">Vert</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="text-xs font-bold text-slate-500 uppercase">Labels Menu</label>
+                                <div class="flex gap-4 mt-2">
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio"
+                                            name="main_menu_labels" value="yes" checked> <span
+                                            class="text-sm">Oui</span></label>
+                                    <label class="flex items-center gap-2 cursor-pointer"><input type="radio"
+                                            name="main_menu_labels" value="no"> <span class="text-sm">Non</span></label>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="text-xs font-bold text-slate-500 uppercase">Logo</label>
+                                <input type="file" name="logoFile"
+                                    class="block w-full text-xs text-slate-400 mt-1 file:mr-4 file:px-4 file:py-1 file:rounded-full file:border-0 file:bg-primary/10 file:text-primary">
+                            </div>
+                            <button type="submit"
+                                class="bg-primary text-white px-6 py-2 rounded-lg font-bold text-sm w-full">Enregistrer
+                                les Préférences</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchTab(id) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('inactive');
+            });
+            document.getElementById('tab-' + id).classList.add('active');
+            document.getElementById('btn-' + id).classList.remove('inactive');
+            document.getElementById('btn-' + id).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

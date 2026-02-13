@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mon Profil - Pool Pro Panel</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/system_health.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../domains/domain_management.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <p class="text-sm font-semibold tracking-wide">Domaines</p>
+        </div></a>
+        <a href="../deployment/application_deployment.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+            <p class="text-sm font-semibold tracking-wide">FTP</p>
+        </div></a>
+        <a href="../database/management.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">database</span>
+            <p class="text-sm font-semibold tracking-wide">Base de donnée</p>
+        </div></a>
+        <a href="../email/email_accounts.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <p class="text-sm font-semibold tracking-wide">Email</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../tools/terminal_&_phpmyadmin.html"><div class="sidebar-item ">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Outils</p>
+        </div></a>
+        <a href="../support/doc_&_healp.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">help_center</span>
+            <p class="text-sm font-semibold tracking-wide">Support</p>
+        </div></a>
+        <a href="../profil/profil.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <p class="text-sm font-semibold tracking-wide">Profil</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../support.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">Client User</p>
+                        <p class="text-[10px] text-slate-500">Custom Access</p>
+                    </div>
+                    <a href="profil.html"><div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">CU</div></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="#informations" class="py-3 px-1 text-sm font-medium tab-active">Informations</a>
+            
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+<!-- Page Heading -->
+<div class="mb-8">
+    <h1 class="text-slate-900 dark:text-white tracking-tight text-[32px] font-bold leading-tight">Mon Profil</h1>
+    <p class="text-slate-500 dark:text-[#9ca8ba] mt-2">Gérez vos informations personnelles et paramètres de compte.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- LEFT COLUMN: Profile Card + Stats -->
+    <div class="space-y-6">
+        <!-- Profile Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex flex-col items-center text-center">
+                <!-- Avatar -->
+                <div class="relative mb-4">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white text-3xl font-bold">
+                        AU
+                    </div>
+                    <button class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-all shadow-lg">
+                        <span class="material-symbols-outlined text-sm">photo_camera</span>
+                    </button>
+                </div>
+                
+                <!-- User Info -->
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Client User</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">client@imscp.tech</p>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary">
+                    Custom Access
+                </span>
+            </div>
+            
+            <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-500 dark:text-slate-400">Membre depuis</span>
+                        <span class="font-semibold text-slate-900 dark:text-white">Jan 2024</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-500 dark:text-slate-400">Dernière connexion</span>
+                        <span class="font-semibold text-slate-900 dark:text-white">Aujourd'hui</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-slate-500 dark:text-slate-400">Statut</span>
+                        <span class="inline-flex items-center gap-1.5 text-green-600 dark:text-green-400 font-semibold">
+                            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            Actif
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Stats -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Statistiques du compte</h3>
+            <div class="space-y-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">domain</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-2xl font-bold text-slate-900 dark:text-white">12</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Domaines actifs</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-green-600 dark:text-green-400">storage</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-2xl font-bold text-slate-900 dark:text-white">45 GB</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Espace utilisé</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-amber-600 dark:text-amber-400">mail</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-2xl font-bold text-slate-900 dark:text-white">28</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Comptes email</p>
+                    </div>
+                </div>
+                <a href="../../../index.html"><button
+                        class="w-full bg-red-600/10 text-red-500 mt-5 border border-red-500/20 py-3 rounded-lg font-bold text-xs uppercase tracking-wider hover:bg-red-600 hover:text-white transition-all">
+                        Se Déconnecter
+                    </button></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Forms -->
+    <div class="lg:col-span-2 space-y-6">
+        <!-- Personal Information -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Informations personnelles</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mettez à jour vos informations de profil</p>
+                    </div>
+                    <button id="editInfoBtn" class="text-primary text-sm font-semibold hover:underline">
+                        Modifier
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="profileForm" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Prénom</label>
+                            <input type="text" value="Admin" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Nom</label>
+                            <input type="text" value="User" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Email</label>
+                        <input type="email" value="admin@imscp.tech" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Téléphone</label>
+                        <input type="tel" value="+229 00 00 00 00" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Organisation</label>
+                        <input type="text" value="DATA TECHNOLOGIES" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Adresse</label>
+                        <input type="text" value="Cotonou, Littoral, BJ" disabled class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white disabled:opacity-60" />
+                    </div>
+                    <div class="flex gap-3 pt-4" id="formActions" style="display: none;">
+                        <button type="button" id="cancelBtn" class="px-6 py-2.5 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            Annuler
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Sécurité</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gérez vos paramètres de sécurité et mot de passe</p>
+            </div>
+            <div class="p-6 space-y-6">
+                <!-- Change Password -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Mot de passe</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dernière modification il y a 30 jours</p>
+                        </div>
+                        <button class="text-primary text-sm font-semibold hover:underline" onclick="togglePasswordForm()">
+                            Changer
+                        </button>
+                    </div>
+                    <div id="passwordForm" style="display: none;" class="space-y-3 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                        <input type="password" placeholder="Mot de passe actuel" class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white" />
+                        <input type="password" placeholder="Nouveau mot de passe" class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white" />
+                        <input type="password" placeholder="Confirmer le mot de passe" class="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white" />
+                        <div class="flex gap-2">
+                            <button onclick="togglePasswordForm()" class="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold hover:bg-white dark:hover:bg-slate-900 transition-colors">
+                                Annuler
+                            </button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors">
+                                Mettre à jour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Factor Authentication -->
+                <div class="flex items-center justify-between py-4 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Authentification à deux facteurs</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ajoutez une couche de sécurité supplémentaire</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer" id="2faToggle">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+
+                <!-- Sessions -->
+                <div class="py-4 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Sessions actives</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gérez vos sessions actives</p>
+                        </div>
+                        <button class="text-red-600 dark:text-red-400 text-sm font-semibold hover:underline">
+                            Déconnecter tout
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                            <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-xl">computer</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Windows - Chrome</p>
+                                    <span class="text-xs px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-medium">Actuelle</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cotonou, Bénin • Aujourd'hui à 14:23</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                            <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-slate-600 dark:text-slate-400 text-xl">smartphone</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white">iPhone - Safari</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cotonou, Bénin • Hier à 09:15</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Preferences -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Préférences de notifications</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Choisissez comment vous souhaitez être notifié</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between py-3">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Notifications par email</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Recevez des alertes importantes par email</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between py-3 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Alertes de sécurité</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Notifications sur les activités suspectes</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between py-3 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Mises à jour produit</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Nouvelles fonctionnalités et améliorations</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between py-3 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Newsletter mensuelle</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Conseils et actualités du secteur</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="bg-red-50 dark:bg-red-900/10 border-2 border-red-200 dark:border-red-900/30 rounded-xl p-6">
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-red-600 dark:text-red-400">warning</span>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-red-900 dark:text-red-400 mb-2">Zone dangereuse</h3>
+                    <p class="text-sm text-red-700 dark:text-red-300 mb-4">
+                        Les actions suivantes sont irréversibles. Veuillez procéder avec prudence.
+                    </p>
+                    <button class="px-4 py-2 bg-red-600 dark:bg-red-700 text-white rounded-lg text-sm font-semibold hover:bg-red-700 dark:hover:bg-red-800 transition-colors">
+                        Supprimer le compte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+
+    // Profile form editing
+    const editInfoBtn = document.getElementById('editInfoBtn');
+    const profileForm = document.getElementById('profileForm');
+    const formActions = document.getElementById('formActions');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const inputs = profileForm.querySelectorAll('input');
+
+    editInfoBtn.addEventListener('click', () => {
+        inputs.forEach(input => input.disabled = false);
+        formActions.style.display = 'flex';
+        editInfoBtn.textContent = 'Annuler';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        inputs.forEach(input => input.disabled = true);
+        formActions.style.display = 'none';
+        editInfoBtn.textContent = 'Modifier';
+    });
+
+    profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Profil mis à jour avec succès!');
+        inputs.forEach(input => input.disabled = true);
+        formActions.style.display = 'none';
+        editInfoBtn.textContent = 'Modifier';
+    });
+
+    // Password form toggle
+    function togglePasswordForm() {
+        const passwordForm = document.getElementById('passwordForm');
+        passwordForm.style.display = passwordForm.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // 2FA toggle
+    document.getElementById('2faToggle').addEventListener('change', function() {
+        if (this.checked) {
+            alert('L\'authentification à deux facteurs a été activée');
+        } else {
+            alert('L\'authentification à deux facteurs a été désactivée');
+        }
+    });
+
+    // Tab navigation
+    document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('tab-active');
+                a.classList.add('tab-inactive');
+            });
+            this.classList.remove('tab-inactive');
+            this.classList.add('tab-active');
+        });
+    });
+</script>
+</body>
+</html>

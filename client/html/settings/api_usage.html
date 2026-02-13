@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings: API &amp; Integrations</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "chart-line": "#2962CC",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: "Inter", sans-serif }
+        .material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24 }
+        .active-icon { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24 }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/announcements.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../domains/domain_management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+            <p class="text-sm font-semibold tracking-wide">Domains</p>
+        </div></a>
+        <a href="../websites/sites_overview.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">language</span>
+            <p class="text-sm font-semibold tracking-wide">Websites</p>
+        </div></a>
+        <a href="../email/email_accounts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">mail</span>
+            <p class="text-sm font-semibold tracking-wide">Email</p>
+        </div></a>
+        <a href="../database/management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">database</span>
+            <p class="text-sm font-semibold tracking-wide">Databases</p>
+        </div></a>
+        <a href="../files/files_browser.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">folder_open</span>
+            <p class="text-sm font-semibold tracking-wide">File Manager</p>
+        </div></a>
+        <a href="../deployment/application_deployment.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
+            <p class="text-sm font-semibold tracking-wide">Deployement</p>
+        </div></a>
+        <a href="../security/firewall_management.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+            <p class="text-sm font-semibold tracking-wide">Security</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../settings/general_&_users.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <p class="text-sm font-semibold tracking-wide">Settings</p>
+        </div></a>
+        <a href="../tools/terminal_&_phpmyadmin.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Tools</p>
+        </div></a>
+        <a href="../support/doc_&_healp.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">help_center</span>
+            <p class="text-sm font-semibold tracking-wide">Support</p>
+        </div></a>
+        <a href="../marketplace/applications_store.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <p class="text-sm font-semibold tracking-wide">Marketplace</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../settings.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-slate-200 dark:border-slate-800 pl-4">
+                    <a href="../profil/profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Client User</p>
+                                    <p class="text-[10px] text-slate-500">Standard Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    CU
+                                </div>
+                        </a>
+                        <a href="../../../index.html"><button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            <span class="material-symbols-outlined">logout</span>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+                <a href="general_&_users.html" class="py-3 px-1 text-sm font-medium tab-inactive">General</a>
+                <a href="billing_&_templates.html" class="py-3 px-1 text-sm font-medium tab-inactive">Billing</a>
+                <a href="cron_&_api.html" class="py-3 px-1 text-sm font-medium tab-inactive">Cron Jobs</a>
+                <a href="packages_&_services.html" class="py-3 px-1 text-sm font-medium tab-inactive">Hosting Packages</a>
+                <a href="maintenance_&_branding.html" class="py-3 px-1 text-sm font-medium tab-inactive">System Maintenance</a>
+                <a href="notifications.html" class="py-3 px-1 text-sm font-medium tab-inactive">Notifications</a>
+                <a href="api_usage.html" class="py-3 px-1 text-sm font-medium tab-active">API Usage</a>
+                <a href="email_template.html" class="py-3 px-1 text-sm font-medium tab-inactive">Email Templates</a>
+            </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+<section>
+<div class="flex flex-col gap-1 mb-6">
+<h2 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight">API Usage</h2>
+<p class="text-slate-500 dark:text-slate-400 text-base">API requests over the last 7 days.</p>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+<div class="h-48 flex items-end gap-2 px-2">
+<div class="flex-1 bg-chart-line/10 rounded-t h-[40%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[40%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[65%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[65%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[55%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[55%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[90%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[90%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[75%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[75%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[82%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[82%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+<div class="flex-1 bg-chart-line/10 rounded-t h-[95%] relative group">
+<div class="absolute inset-x-0 bottom-0 h-[2px] bg-chart-line"></div>
+<div class="absolute bottom-[95%] left-1/2 -translate-x-1/2 size-2 rounded-full bg-chart-line"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-xs text-slate-500 font-medium uppercase tracking-widest px-2">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</section>
+<hr class="border-slate-200  mt-5 dark:border-slate-800"/>
+<section>
+<div class="flex flex-wrap mt-5 justify-between items-end gap-3 mb-6">
+<div class="flex flex-col gap-1">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">API Keys</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Secure keys to access the CloudHost Pro API.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg">add</span> Generate New Key
+                        </button>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-[#1b2027]">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Key Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Secret Value</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Created</th>
+<th class="px-6 py-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4">
+<p class="text-slate-900 dark:text-white font-medium text-sm">Production Backend</p>
+</td>
+<td class="px-6 py-4">
+<code class="text-slate-400 text-xs font-mono">sk_live_••••••••••••4f21</code>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Oct 12, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-red-500 hover:text-red-400 text-xs font-bold uppercase tracking-widest">Revoke</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<p class="text-slate-900 dark:text-white font-medium text-sm">Staging CI/CD</p>
+</td>
+<td class="px-6 py-4">
+<code class="text-slate-400 text-xs font-mono">sk_test_••••••••••••92b0</code>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Jan 05, 2024</td>
+<td class="px-6 py-4 text-right">
+<button class="text-red-500 hover:text-red-400 text-xs font-bold uppercase tracking-widest">Revoke</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<div class="flex flex-col mt-5 gap-1 mb-6">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">Webhooks</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Send real-time event notifications to your server.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">https://api.myapp.com/webhooks</h4>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-emerald-500/10 text-emerald-500">
+<span class="size-1.5 rounded-full bg-emerald-500"></span> Active
+                                    </span>
+</div>
+<button class="text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<p class="text-xs text-slate-500">Last delivery: 2m ago</p>
+<button class="text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 hover:bg-primary/5 rounded border border-primary/20">Test</button>
+</div>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">https://analytics.service.io/ingest</h4>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-rose-500/10 text-rose-500">
+<span class="size-1.5 rounded-full bg-rose-500"></span> Failed
+                                    </span>
+</div>
+<button class="text-slate-400 hover:text-white">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<p class="text-xs text-rose-500">Error: 502 Bad Gateway</p>
+<button class="text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 hover:bg-primary/5 rounded border border-primary/20">Test</button>
+</div>
+</div>
+</div>
+</section>
+<section class="pb-20 mt-5">
+<div class="flex flex-col gap-1 mb-6">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">Third-party Integrations</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Connect your workspace with external tools and services.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col items-center text-center">
+<div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-4">
+<svg class="size-7 dark:fill-white" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</div>
+<h5 class="text-sm font-bold mb-1">GitHub</h5>
+<p class="text-xs text-slate-500 mb-6">Continuous deployment and repository syncing.</p>
+<button class="w-full bg-primary/10 hover:bg-primary/20 text-primary py-2 rounded-lg text-xs font-bold transition-colors">Configure</button>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col items-center text-center">
+<div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-4 text-2xl">
+                                💬
+                            </div>
+<h5 class="text-sm font-bold mb-1">Slack</h5>
+<p class="text-xs text-slate-500 mb-6">Get deployment updates in your channels.</p>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-xs font-bold transition-colors">Connect</button>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col items-center text-center">
+<div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-4 text-2xl">
+                                👾
+                            </div>
+<h5 class="text-sm font-bold mb-1">Discord</h5>
+<p class="text-xs text-slate-500 mb-6">Real-time status alerts for your team.</p>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-xs font-bold transition-colors">Connect</button>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col items-center text-center">
+<div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mb-4 text-2xl">
+                                💳
+                            </div>
+<h5 class="text-sm font-bold mb-1">Stripe</h5>
+<p class="text-xs text-slate-500 mb-6">Automated billing and invoice management.</p>
+<button class="w-full bg-primary/10 hover:bg-primary/20 text-primary py-2 rounded-lg text-xs font-bold transition-colors">Configure</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

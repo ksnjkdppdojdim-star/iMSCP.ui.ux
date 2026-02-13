@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stats: Bandwidth Usage - CloudHost Pro</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/announcements.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../users/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <p class="text-sm font-semibold tracking-wide">Utilisateurs</p>
+        </div></a>
+        <a href="../systeme/access_control.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Systeme Info</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../ticket/applications_store.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+                        <p class="text-sm font-semibold tracking-wide">Ticket Système</p>
+        </div></a>
+        <a href="../settings/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <p class="text-sm font-semibold tracking-wide">Settings</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../stats.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">Admin User</p>
+                        <p class="text-[10px] text-slate-500">Root Access</p>
+                    </div>
+                    <a href="../profil/profil.html"><div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">AU</div></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="uptime_&_alerts.html" class="py-3 px-1 text-sm font-medium tab-inactive">Uptime & Alerts</a>
+            <a href="website_analytics.html" class="py-3 px-1 text-sm font-medium tab-inactive">Website Analytics</a>
+            <a href="database_performance.html" class="py-3 px-1 text-sm font-medium tab-inactive">Database Performance</a>
+            <a href="email_analytics.html" class="py-3 px-1 text-sm font-medium tab-inactive">Email Analytics</a>
+            <a href="server_performance.html" class="py-3 px-1 text-sm font-medium tab-inactive">Server Performance</a>
+            <a href="access_&_error_logs.html" class="py-3 px-1 text-sm font-medium tab-inactive">Access & Error Logs</a>
+            <a href="bandwidth_usage.html" class="py-3 px-1 text-sm font-medium tab-active">Bandwith Usage</a>
+            <a href="data_reports_&_export.html" class="py-3 px-1 text-sm font-medium tab-inactive">Data Reports & Export</a>
+            
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+<!-- Content Scroller -->
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+<!-- Page Heading -->
+<div class="flex flex-wrap mb-5 justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight">Bandwidth Usage</h2>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-base">Real-time monitoring and AI-driven forecasting for your network traffic.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 rounded text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base">calendar_today</span> Last 30 Days
+                    </button>
+<button class="bg-primary text-white px-4 py-2 rounded text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-base">download</span> Export Data
+                    </button>
+</div>
+</div>
+<!-- Top Grid: Progress and Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Monthly Progress Bar -->
+<div class="lg:col-span-2 mb-5 bg-white dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">speed</span>
+<h3 class="text-slate-900 dark:text-white text-lg font-semibold">Monthly Bandwidth Limit</h3>
+</div>
+<span class="text-slate-900 dark:text-white text-sm font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">720GB / 1000GB</span>
+</div>
+<div class="space-y-2">
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72%;"></div>
+</div>
+<div class="flex justify-between items-center text-xs">
+<p class="text-slate-500 dark:text-[#9ca8ba]">Started May 1, 2024</p>
+<p class="text-primary font-bold">280GB remaining until throttle</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert Configuration Quick Card -->
+<div class="bg-white mb-5 dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-wider">Usage Alerts</h3>
+<span class="material-symbols-outlined text-slate-400">notifications_active</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-600 dark:text-[#9ca8ba]">Threshold: 80%</span>
+<span class="text-green-500 font-medium">Active</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-600 dark:text-[#9ca8ba]">Notify via Email</span>
+<span class="text-primary font-medium">Enabled</span>
+</div>
+<button class="w-full mt-2 py-2 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg text-xs font-semibold text-slate-500 dark:text-[#9ca8ba] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            Configure Thresholds
+                        </button>
+</div>
+</div>
+</div>
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Daily Data Transfer Bar Chart -->
+<div class="flex flex-col mb-5 gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm font-medium">Daily Data Transfer</p>
+<p class="text-slate-900 dark:text-white text-3xl font-bold mt-1">45.2 GB <span class="text-xs text-green-500 font-medium">+12% vs last week</span></p>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-slate-400">info</span>
+</div>
+</div>
+<div class="grid min-h-[180px] grid-flow-col gap-4 grid-rows-[1fr_auto] items-end justify-items-center px-2 mt-6">
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 30%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Mon</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 60%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Tue</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 85%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Wed</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 60%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Thu</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 50%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Fri</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 40%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Sat</p>
+<div class="bg-primary/20 hover:bg-primary transition-colors w-full rounded-t" style="height: 30%;"></div>
+<p class="text-[#9ca8ba] text-[11px] font-bold uppercase py-2">Sun</p>
+</div>
+</div>
+<!-- AI Forecast Line Chart -->
+<div class="flex flex-col gap-2 mb-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm font-medium">Bandwidth Predictions</p>
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-1.5 py-0.5 rounded">AI POWERED</span>
+</div>
+<p class="text-slate-900 dark:text-white text-3xl font-bold mt-1">Est. 890 GB <span class="text-xs text-slate-400 font-normal">Next 30 Days</span></p>
+</div>
+</div>
+<div class="flex min-h-[180px] flex-1 flex-col gap-6 py-4 mt-4">
+<svg fill="none" height="120" preserveaspectratio="none" viewbox="0 0 478 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H326.769H0V109Z" fill="url(#ai_gradient)"></path>
+<path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#4e90f4" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="ai_gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4e90f4" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#4e90f4" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-between px-2">
+<p class="text-slate-400 text-[11px] font-bold uppercase">Week 1</p>
+<p class="text-slate-400 text-[11px] font-bold uppercase">Week 2</p>
+<p class="text-slate-400 text-[11px] font-bold uppercase">Week 3</p>
+<p class="text-slate-400 text-[11px] font-bold uppercase">Week 4</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Traffic by Domain Table -->
+<div class="bg-white mb-5 dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-slate-900 dark:text-white text-lg font-semibold">Traffic Breakdown by Domain</h3>
+<button class="text-primary text-sm font-medium hover:underline">View All Domains</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-[#9ca8ba] uppercase tracking-wider">Domain</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-[#9ca8ba] uppercase tracking-wider">Inbound</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-[#9ca8ba] uppercase tracking-wider">Outbound</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-[#9ca8ba] uppercase tracking-wider">Total Usage</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-[#9ca8ba] uppercase tracking-wider">Growth</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">api.cloudhost.pro</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">122.4 GB</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">240.1 GB</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">362.5 GB</td>
+<td class="px-6 py-4 text-sm text-green-500 font-medium">+5.4%</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">static.cdn-assets.com</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">42.8 GB</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">189.2 GB</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">232.0 GB</td>
+<td class="px-6 py-4 text-sm text-red-500 font-medium">+18.2%</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">portal.cloudhost.pro</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">15.2 GB</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">48.3 GB</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">63.5 GB</td>
+<td class="px-6 py-4 text-sm text-slate-400 font-medium">-2.1%</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm font-medium text-slate-900 dark:text-white">backup-store.internal</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">58.0 GB</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-[#9ca8ba]">4.0 GB</td>
+<td class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white">62.0 GB</td>
+<td class="px-6 py-4 text-sm text-green-500 font-medium">+1.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

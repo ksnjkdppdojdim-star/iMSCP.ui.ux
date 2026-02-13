@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace: Developer Resources</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+        <a href="../dashboard/announcements.html"><div class="sidebar-item sidebar-item-active">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+        </div></a>
+        <a href="../users/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <p class="text-sm font-semibold tracking-wide">Utilisateurs</p>
+        </div></a>
+        <a href="../systeme/access_control.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <p class="text-sm font-semibold tracking-wide">Systeme Info</p>
+        </div></a>
+        <a href="../stats/uptime_&_alerts.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">query_stats</span>
+            <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+        </div></a>
+        <a href="../ticket/applications_store.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+                        <p class="text-sm font-semibold tracking-wide">Ticket Système</p>
+        </div></a>
+        <a href="../settings/general_&_users.html"><div class="sidebar-item">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <p class="text-sm font-semibold tracking-wide">Settings</p>
+        </div></a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../store.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white">Admin User</p>
+                        <p class="text-[10px] text-slate-500">Root Access</p>
+                    </div>
+                    <a href="../profil/profil.html"><div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">AU</div></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+            <a href="applications_store.html" class="py-3 px-1 text-sm font-medium tab-inactive">Applications Store</a>
+            <a href="themes_&_templates.html" class="py-3 px-1 text-sm font-medium tab-inactive">Themes &amp; Templates</a>
+            <a href="plugins_&_extensions.html" class="py-3 px-1 text-sm font-medium tab-inactive">Plugins &amp; Extensions</a>
+            <a href="professional_services.html" class="py-3 px-1 text-sm font-medium tab-inactive">Professional Services</a>
+            <a href="developer_resources.html" class="py-3 px-1 text-sm font-medium tab-active">Developer Resources</a>
+        </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+<!-- HERO SECTION / HEADLINE -->
+<div class="mb-10">
+<h1 class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold mb-2">Developer Resources</h1>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-lg">Integrate, build, and scale your infrastructure with our developer toolkit.</p>
+</div>
+<!-- QUICK LINKS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="group p-6 rounded-xl bg-white dark:bg-[#1c2431] border border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white">menu_book</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">API Documentation</h3>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm leading-relaxed mb-4">Explore our comprehensive REST API reference to automate your workflows.</p>
+<a class="text-primary text-sm font-semibold flex items-center gap-1" href="#">
+                            Read Docs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="group p-6 rounded-xl bg-white dark:bg-[#1c2431] border border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white">terminal</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">SDKs &amp; Libraries</h3>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm leading-relaxed mb-4">Official SDKs for Node.js, PHP, and Go to speed up your development process.</p>
+<a class="text-primary text-sm font-semibold flex items-center gap-1" href="#">
+                            Get SDKs <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="group p-6 rounded-xl bg-white dark:bg-[#1c2431] border border-slate-200 dark:border-slate-800 hover:border-primary transition-all">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white">forum</span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Community Forum</h3>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm leading-relaxed mb-4">Connect with other developers, share projects, and get expert support.</p>
+<a class="text-primary text-sm font-semibold flex items-center gap-1" href="#">
+                            Visit Forum <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- SAMPLE PROJECTS SECTION -->
+<div class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold tracking-tight">Sample Projects</h2>
+<a class="text-primary text-sm font-medium" href="#">Browse GitHub</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-[#1c2431] rounded-lg border border-slate-200 dark:border-slate-800">
+<div class="w-12 h-12 rounded bg-slate-100 dark:bg-slate-700 bg-center bg-cover flex-shrink-0" data-alt="Abstract code pattern for sample project" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZC9F2pa2f_yimv3-Yr90WJ7obDMQHlR8Z6SVa_Sj02n2fmeUs_TeU5r_jLRbyUishodcZlSSSp6q00VTCvZ6Ke58xfSuwnKKHYNQe6HfiMx_mD6UY3QXnhGcMh7Vu14FlJJJcM9lW2mGYJlauPWurwNjmAoIz4IzhHS7l0FecfsuEk0_6Mt9Gox3JfrD8EYk-WhE5fvWDc2Aw78q18FhKLrZs2DUF9JDHNNX-Fpok6fV1wGJZ7zKm2GVQ4_Ec7rJyBcEhs46c6w");'></div>
+<div class="flex-1">
+<h4 class="text-slate-900 dark:text-white font-semibold text-sm">Multi-region Load Balancer</h4>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-xs">Infrastructure as Code example using Terraform.</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">code</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-[#1c2431] rounded-lg border border-slate-200 dark:border-slate-800">
+<div class="w-12 h-12 rounded bg-slate-100 dark:bg-slate-700 bg-center bg-cover flex-shrink-0" data-alt="Geometric shapes for serverless example" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCC7BNwOWzq4IZo2B9nV4I0-flKpTBDMBniClHDlB0mih0sK9SeZW4a-ecghpqguus1Qf0AI23x3J8WPkjmNYnolL7acqb2Vi8-dhF1A-xEju4JoiaqkYfG2e56XZz9fvgpswt4ykIMW0Ct_-zuo-6v-fgBLp2-CLPpFKqWgSWnArDB-yx-SQZtdpJnrLTLCTXUMK3RJjhXBsX68a83VTxdnHkOuuyvnCjjtGxdcfSJ_Up3KJotpt_vbIfEPdhYUXw2t-buPHyy1g");'></div>
+<div class="flex-1">
+<h4 class="text-slate-900 dark:text-white font-semibold text-sm">Serverless Functions Hub</h4>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-xs">Node.js boilerplate for event-driven apps.</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">code</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-[#1c2431] rounded-lg border border-slate-200 dark:border-slate-800">
+<div class="w-12 h-12 rounded bg-slate-100 dark:bg-slate-700 bg-center bg-cover flex-shrink-0" data-alt="Data visualization icons for monitoring API" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuH7EgrRsigzZeFSSspR98gCEo395d8QJ5rqAHmNLozZVWs2dSxj2o49pBfCfT33UCbiUb9ukyd5RKI8LoPpYBNJRlIEivM0wLRh3yi_NQftnLIYtMFqXRB6L9oKDCKGlJO8ojl78iwrfa3kqvc_pwFZm_9qBOkBubRlluOX5Mj0nypPfU1YNevWwbHCou51z1Q1pzkBLcgRJTgcQqkXBOqNbe2ILpNF7P-NVvV_GDPnQB1GTN1q2GuQvZ9XkJkUbvk6zS-5a1Ng");'></div>
+<div class="flex-1">
+<h4 class="text-slate-900 dark:text-white font-semibold text-sm">Real-time Monitoring Dashboard</h4>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-xs">Websockets implementation via our Stats API.</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">code</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white dark:bg-[#1c2431] rounded-lg border border-slate-200 dark:border-slate-800">
+<div class="w-12 h-12 rounded bg-slate-100 dark:bg-slate-700 bg-center bg-cover flex-shrink-0" data-alt="Lock icon for authentication project" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPRcHWkvP2ah0ZbFniZnTT-p1l3-uQfRnEggPsrtKFSNZeo2S0HShKQ8d0__1yj7uzgfgM7IN1Hqs4wQ_rzEe-f3_6-59oWwxDXT3S1QHmjXXu6x6sjWj9tkGGglmcOlK-lbotnTxj6ZJe3i6RYo-6JWt6aEQp_bOvlGx_PIl2OtmdBwGpAMskleyLL33HVY-EK4AimSd48gIJPeKEhDXsLb_bZAlh1sjrGZbQLz4uhOjN9OSTCuOoBCEJG_vqJeiovLTD5ZRUKQ");'></div>
+<div class="flex-1">
+<h4 class="text-slate-900 dark:text-white font-semibold text-sm">Next.js OAuth Integration</h4>
+<p class="text-slate-500 dark:text-[#9ca8ba] text-xs">Quick start guide for user authentication.</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">code</span>
+</div>
+</div>
+</div>
+<!-- DEVELOPER PORTAL LOGIN SECTION -->
+<div class="rounded-2xl p-8 bg-gradient-to-r from-primary to-[#3a78d4] text-white flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-md">
+<h2 class="text-2xl font-bold mb-3">Developer Portal</h2>
+<p class="text-white/80">Manage your API keys, webhooks, and sandbox environments in one place. Register your application to get started.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+<button class="px-6 py-3 bg-white text-primary font-bold rounded-lg hover:bg-slate-100 transition-colors">
+                            Login to Portal
+                        </button>
+<button class="px-6 py-3 bg-transparent border border-white/40 text-white font-bold rounded-lg hover:bg-white/10 transition-colors">
+                            Request API Access
+                        </button>
+</div>
+</div>
+<footer class="mt-16 pb-8 border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-500 dark:text-[#9ca8ba] text-sm">© 2024 HostPlatform Inc. All developer rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-[#9ca8ba] text-sm hover:text-primary" href="#">Release Notes</a>
+<a class="text-slate-500 dark:text-[#9ca8ba] text-sm hover:text-primary" href="#">API Status</a>
+<a class="text-slate-500 dark:text-[#9ca8ba] text-sm hover:text-primary" href="#">Security</a>
+</div>
+</footer>
+</div>
+</main>
+</div>
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>

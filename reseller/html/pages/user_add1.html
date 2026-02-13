@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Domains: DNS Manager</title>
+<script>
+    window.addEventListener('load', function() {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+      setTimeout(function() {
+        loader.remove();
+      }, 500);
+    });
+  </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4e90f4",
+                        "background-light": "#eaeff8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #4e90f4;
+            color: #4e90f4 !important;
+        }
+    </style>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+        @apply bg-primary/10 text-primary border-l-2 border-primary;
+    }
+        .sidebar-item {
+            @apply flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-[#9ca8ba] hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors;
+        }
+        .tab-active {
+            @apply border-b-2 border-primary text-primary font-semibold;
+        }
+        .tab-inactive {
+            @apply text-slate-500 dark:text-[#9ca8ba] hover:text-slate-700 dark:hover:text-white transition-colors;
+        }
+        .modern-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb {
+            background: #2962CC;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .modern-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1e4a99;
+        }
+        
+        /* Pour Firefox */
+        .modern-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #2962CC transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden">
+<div id="page-loader" class="bg-background-light dark:bg-background-dark">
+  <style>
+    #page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .wave-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+    }
+    
+    .wave-bar {
+      width: 12px;
+      height: 40px;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 100% 100% 0 0;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+    
+    .dark .wave-bar {
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    }
+    
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+    
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes wave {
+      0%, 100% {
+        height: 40px;
+      }
+      50% {
+        height: 0px;
+      }
+    }
+  </style>
+  
+  <div class="wave-container">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+<div class="flex h-screen">
+<!-- SideBar -->
+<aside id="sidebar" class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col shrink-0 fixed lg:static inset-y-0 left-0 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <!-- Header (fixe) -->
+    <div class="p-6 shrink-0">
+        <div class="flex gap-3 items-center">
+            <img src="../icon.png" alt="Icône" class="w-auto h-8">
+            <div class="flex flex-col">
+                <h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">Pool</h1>
+                <p class="text-slate-500 dark:text-[#9ca8ba] text-xs uppercase tracking-widest font-semibold">Pro Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (scrollable) -->
+    <nav class="flex-1 ml-7 overflow-y-auto modern-scrollbar flex flex-col">
+       <a href="../dashboard/dashoard.html">
+                    <div class="sidebar-item ">
+                        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                        <p class="text-sm font-semibold tracking-wide">Dashboard</p>
+                    </div>
+                </a>
+                <a href="../pages/users.html">
+                    <div class="sidebar-item sidebar-item-active">
+                        <span class="material-symbols-outlined text-[20px]">people</span>
+                        <p class="text-sm font-semibold tracking-wide">Clients</p>
+                    </div>
+                </a>
+                <a href="../pages/plans.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">language</span>
+                        <p class="text-sm font-semibold tracking-wide">Plans</p>
+                    </div>
+                </a>
+                <a href="../pages/statistique.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">query_stats</span>
+                        <p class="text-sm font-semibold tracking-wide">Statistiques</p>
+                    </div>
+                </a>
+                <a href="../ticket/applications_store.html">
+                    <div class="sidebar-item">
+                        <span class="material-symbols-outlined text-[20px]">help_center</span>
+                        <p class="text-sm font-semibold tracking-wide">Tickets</p>
+                    </div>
+                </a>
+                <a href="../profil/profil.html">
+                    <div class="sidebar-item ">
+                        <span class="material-symbols-outlined text-[20px]">person</span>
+                        <p class="text-sm font-semibold tracking-wide">Profil</p>
+                    </div>
+                </a>
+    </nav>
+
+    <!-- Footer User (fixe) -->
+    <div class="p-4 border-t border-slate-200 dark:border-white/5 shrink-0">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-white/5 rounded-xl">
+            <div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm">person</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">iMSCP</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">DATA TECHNOLOGIES</p>
+                <p class="text-[10px] text-slate-500 dark:text-[#9ca8ba] truncate">03/02/2026</p>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden lg:ml-0">
+<!-- Header -->
+<header class="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+    <div class="flex items-center justify-between px-2 py-4">
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div class="flex items-center gap-1 sm:gap-2 h-8 sm:h-10">
+            <img src="../dns.png" alt="Icône" class="rounded h-6 sm:h-8 md:h-10 w-auto shrink-0 object-contain">
+            <span class="leading-none text-[10px] sm:text-xs md:text-base">v1.0.02</span>
+        </div>
+        <div class="flex items-center gap-1">
+            <!-- Remplacer "hidden xl:block" par "hidden md:block" dans la div de recherche -->
+            <div class="relative w-80 hidden md:block">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-[16px]">search</span>
+                <input class="w-full bg-background-light dark:bg-background-dark border border-[#d4d4d4] dark:border-[#3e3e42] rounded-md px-3 pl-8 py-1 text-[13px] text-slate-900 dark:text-[#cccccc] placeholder:text-slate-500 dark:placeholder:text-[#858585] focus:outline-none focus:border-[#007acc] focus:bg-white dark:focus:bg-[#1e1e1e] transition-all" placeholder="Search systems..." type="text"/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                
+                <!-- Theme Switcher -->
+                <div class="relative group">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                    </button>
+                    <div id="theme-menu" class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-[#1f2937] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden z-50">
+                        <button onclick="setTheme('light')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">light_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Light</span>
+                        </button>
+                        <button onclick="setTheme('dark')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Dark</span>
+                        </button>
+                        <button onclick="setTheme('auto')" class="w-full px-4 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-3 transition-colors">
+                            <span class="material-symbols-outlined text-lg">contrast</span>
+                            <span class="text-slate-900 dark:text-white font-medium">Auto</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 border-slate-200 dark:border-slate-800 pl-4">
+                    <a href="../profil/profil.html"
+                                class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-4 hover:opacity-80 transition-opacity">
+                                <div class="text-right hidden sm:block">
+                                    <p class="text-xs font-bold text-slate-900 dark:text-white">Reseller User</p>
+                                    <p class="text-[10px] text-slate-500">Premium Access</p>
+                                </div>
+                                <div
+                                    class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/30">
+                                    RU
+                                </div>
+                            </a>
+                            <a href="../../../index.html"><button class="p-2 rounded-lg bg-slate-100 dark:bg-[#1f2937] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                <span class="material-symbols-outlined">logout</span>
+                            </button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="flex px-8 border-t overflow-x-auto modern-scrollbar border-slate-100 dark:border-slate-800">
+        <nav class="flex gap-8">
+                 <a href="users.html" class="py-3 px-1 text-sm font-medium">Vue d'ensemble</a>
+                <a href="user_add1.html" class="py-3 px-1 text-sm font-medium tab-inactive  tab-active">Ajouter un client</a>
+                <a href="alias.html" class="py-3 px-1 text-sm font-medium tab-inactive">Alias de domaines</a>
+                <a href="settings_welcome_mail.html" class="py-3 px-1 text-sm font-medium tab-inactive">Email de bienvenue</a>
+                <a href="lost_password_email.html" class="py-3 px-1 text-sm font-medium tab-inactive">Email de mot de passe oublié</a>
+                <a href="email_masse.html" class="py-3 px-1 text-sm font-medium tab-inactive">Email de masse</a>
+               
+            </nav>
+    </div>
+    <script>
+        // Theme Switcher Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeMenu = document.getElementById('theme-menu');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+    
+        // Toggle menu
+        themeToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeMenu.classList.toggle('hidden');
+        });
+    
+        // Close menu when clicking outside
+        document.addEventListener('click', () => {
+            themeMenu.classList.add('hidden');
+        });
+    
+        // Prevent menu close when clicking inside
+        themeMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    
+        // Set theme function
+        function setTheme(mode) {
+            localStorage.setItem('theme', mode);
+            
+            if (mode === 'auto') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    html.classList.add('dark');
+                    themeIcon.textContent = 'dark_mode';
+                } else {
+                    html.classList.remove('dark');
+                    themeIcon.textContent = 'light_mode';
+                }
+            } else if (mode === 'dark') {
+                html.classList.add('dark');
+                themeIcon.textContent = 'dark_mode';
+            } else {
+                html.classList.remove('dark');
+                themeIcon.textContent = 'light_mode';
+            }
+            
+            themeMenu.classList.add('hidden');
+        }
+    
+        // Initialize theme on page load
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        setTheme(savedTheme);
+    
+        // Listen for system theme changes when in auto mode
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (localStorage.getItem('theme') === 'auto') {
+                setTheme('auto');
+            }
+        });
+    </script>
+</header>
+<div class="flex-1 overflow-y-auto p-8 modern-scrollbar">
+
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <div class="flex items-center justify-between mb-2">
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Configuration du Nouveau Client</h3>
+                <p class="text-xs text-slate-500">Enregistrement de domaine et configuration des services</p>
+            </div>
+            <div class="hidden sm:flex gap-2">
+                <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full uppercase tracking-wider border border-primary/20">Étape 1 sur 2</span>
+            </div>
+        </div>
+
+        <form name="reseller_add_users_first_frm" method="post" action="user_add2.html" class="space-y-6">
+            
+            <div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">language</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Identité du Domaine</h4>
+                        <p class="text-[11px] text-slate-500">Saisissez le nom de domaine principal</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="dmn_name" class="text-xs font-bold text-slate-500 uppercase ml-1">Nom de domaine</label>
+                        <div class="flex">
+                            <span class="inline-flex items-center px-4 rounded-l-lg border border-r-0 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-400 text-sm font-medium">www.</span>
+                            <input type="text" name="dmn_name" id="dmn_name" placeholder="mon-entreprise.com" value="" class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-r-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all dark:text-white"/>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="datepicker" class="text-xs font-bold text-slate-500 uppercase ml-1">Date d'expiration</label>
+                        <div class="flex gap-3">
+                            <div class="relative flex-1">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">calendar_today</span>
+                                <input type="text" name="datepicker" id="datepicker" value="" {DATEPICKER_DISABLED} class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 transition-all dark:text-white"/>
+                            </div>
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" name="never_expire" id="never_expire" value="0" {NEVER_EXPIRE_CHECKED} class="w-5 h-5 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-primary focus:ring-primary transition-all"/>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-primary transition-colors">Infini</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
+                        <span class="material-symbols-outlined">person_add</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Assignation du Compte</h4>
+                        <p class="text-[11px] text-slate-500">Nouveau client ou client existant ?</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="relative flex items-center p-4 rounded-xl border-2 border-slate-100 dark:border-slate-700/50 bg-slate-50/30 dark:bg-slate-900/20 cursor-pointer hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                            <input type="radio" name="customer_type" value="new" {CUSTOMER_NEW_SELECTED} class="w-4 h-4 text-primary border-slate-300 focus:ring-primary"/>
+                            <div class="ml-4">
+                                <span class="block text-sm font-bold">Nouveau Client</span>
+                                <span class="block text-[10px] text-slate-500 uppercase tracking-tight">Créer un profil vierge</span>
+                            </div>
+                        </label>
+
+                        <label class="relative flex items-center p-4 rounded-xl border-2 border-slate-100 dark:border-slate-700/50 bg-slate-50/30 dark:bg-slate-900/20 cursor-pointer hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                            <input type="radio" name="customer_type" value="old" {CUSTOMER_OLD_SELECTED} class="w-4 h-4 text-primary border-slate-300 focus:ring-primary"/>
+                            <div class="ml-4">
+                                <span class="block text-sm font-bold">Client Existant</span>
+                                <span class="block text-[10px] text-slate-500 uppercase tracking-tight">Assigner à un compte actif</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- <div id="exiting_customers_rows" class="space-y-2 animate-in fade-in duration-500">
+                        <label for="customer_id" class="text-xs font-bold text-slate-500 uppercase ml-1">Sélectionner le client</label>
+                        <select name="customer_id" id="customer_id" class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 transition-all dark:text-white">
+                            <option value="">-- Liste des clients --</option>
+                        </select>
+                    </div> -->
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+                            <span class="material-symbols-outlined">forward</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Options Avancées</h4>
+                            <p class="text-[11px] text-slate-500">Transfert et Wildcards</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="space-y-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700/50">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold">Transfert URL</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="url_forwarding" id="url_forwarding_yes" value="yes" {FORWARD_URL_YES} onchange="toggleForward(this)" class="sr-only peer">
+                                <div class="w-10 h-5 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <div id="forwarding-content" class="space-y-3 opacity-40 pointer-events-none transition-all duration-300">
+                            <div class="flex gap-2">
+                                <select name="forward_url_scheme" class="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-600 rounded-lg text-xs">
+                                    <option value="http://">http://</option>
+                                    <option value="https://">https://</option>
+                                </select>
+                                <input name="forward_url" type="text" placeholder="destination.com" value="" class="flex-1 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-600 rounded-lg text-xs"/>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-bold cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-white transition-all">
+                                    <input type="radio" name="forward_type" value="301" {FORWARD_TYPE_301} class="sr-only"> 301
+                                </label>
+                                <label class="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-bold cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-white transition-all">
+                                    <input type="radio" name="forward_type" value="302" {FORWARD_TYPE_302} class="sr-only"> 302
+                                </label>
+                                <label class="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-bold cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-white transition-all">
+                                    <input type="radio" name="forward_type" value="303" {FORWARD_TYPE_302} class="sr-only"> 303
+                                </label>
+                                <label class="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-bold cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-white transition-all">
+                                    <input type="radio" name="forward_type" value="307" {FORWARD_TYPE_302} class="sr-only"> 307
+                                </label>
+                                <label class="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-bold cursor-pointer has-[:checked]:bg-primary has-[:checked]:text-white transition-all">
+                                    <input type="radio" name="forward_type" value="proxy" {FORWARD_TYPE_PROXY} class="sr-only"> PROXY
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700/50">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold">Alias Wildcard (*.)</span>
+                            <span class="material-symbols-outlined text-slate-400 text-sm cursor-help" title="{TR_WILDCARD_ALIAS_TOOLTIP}">info</span>
+                        </div>
+                        <p class="text-[10px] text-slate-500 leading-relaxed">Capture tous les sous-domaines non définis vers ce domaine principal.</p>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="wildcard_alias" value="yes" {WILDCARD_ALIAS_YES} class="text-primary focus:ring-primary w-4 h-4"/>
+                                <span class="text-xs font-semibold">Activer</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="wildcard_alias" value="no" {WILDCARD_ALIAS_NO} class="text-primary focus:ring-primary w-4 h-4"/>
+                                <span class="text-xs font-semibold">Désactiver</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl p-6 shadow-sm">
+                 <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                        <span class="material-symbols-outlined">dns</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Ressources Serveurs</h4>
+                        <p class="text-[11px] text-slate-500">Assignation des adresses IP par service</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Interface Web</label>
+                        <select name="domain_ip" class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:ring-primary transition-all dark:text-slate-300">
+                             </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Serveur Mail</label>
+                        <select name="po_id" class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:ring-primary transition-all dark:text-slate-300">
+                             </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Base de données</label>
+                        <select name="sql_id" class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:ring-primary transition-all dark:text-slate-300">
+                             </select>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- ===== HOSTING PLAN & SERVER RESOURCES ===== -->
+<div class="bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/50 backdrop-blur-md rounded-xl p-6 shadow-sm space-y-8">
+
+  <!-- HEADER -->
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-500">
+      <span class="material-symbols-outlined">cloud</span>
+    </div>
+    <div>
+      <h4 class="font-bold text-slate-900 dark:text-white">Données d’hébergement</h4>
+      <p class="text-[11px] text-slate-500">Choix et personnalisation du plan</p>
+    </div>
+  </div>
+
+  <!-- HOSTING PLAN -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- SELECT PLAN -->
+    <div class="space-y-2">
+      <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+        Veuillez choisir un plan d'hébergement
+      </label>
+      <select name="hosting_plan" id="hosting_plan"
+        class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs dark:text-slate-300">
+
+        <option value="">-- Choisir un plan --</option>
+        <option value="starter">Starter</option>
+        <option value="business">Business</option>
+        <option value="pro">Pro</option>
+        <option value="enterprise">Enterprise</option>
+
+      </select>
+    </div>
+
+    <!-- CUSTOMIZE PLAN -->
+    <div class="space-y-2">
+      <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+        Personnaliser le plan d'hébergement
+      </label>
+      <div class="flex items-center gap-6 pt-2">
+
+        <label class="flex items-center gap-2 text-xs">
+          <input type="radio" name="customize_plan" value="yes">
+          Oui
+        </label>
+
+        <label class="flex items-center gap-2 text-xs">
+          <input type="radio" name="customize_plan" value="no" checked>
+          Non
+        </label>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SERVER RESOURCES ===== -->
+  <div class="pt-6 border-t border-slate-200 dark:border-slate-700/50">
+
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+        <span class="material-symbols-outlined">dns</span>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-900 dark:text-white">Ressources Serveurs</h4>
+        <p class="text-[11px] text-slate-500">Assignation des adresses IP par service</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- INTERFACE WEB -->
+      <div class="space-y-2">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          Interface Web
+        </label>
+        <select id="domain_ip" name="domain_ip"
+          class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs dark:text-slate-300">
+
+          <option value="192.168.1.10">192.168.1.10 (Web Server 1)</option>
+          <option value="192.168.1.11">192.168.1.11 (Web Server 2)</option>
+          <option value="10.0.0.10">10.0.0.10 (Cloud Web)</option>
+
+        </select>
+      </div>
+
+      <!-- SERVEUR MAIL -->
+      <div class="space-y-2">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          Serveur Mail
+        </label>
+        <select id="po_id" name="po_id"
+          class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs dark:text-slate-300">
+
+          <option value="mail1">192.168.2.10 (Mail Server 1)</option>
+          <option value="mail2">192.168.2.11 (Mail Server 2)</option>
+          <option value="cloud-mail">10.0.1.10 (Cloud Mail)</option>
+
+        </select>
+      </div>
+
+      <!-- BASE DE DONNÉES -->
+      <div class="space-y-2">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          Base de données
+        </label>
+        <select id="sql_id" name="sql_id"
+          class="w-full bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs dark:text-slate-300">
+
+          <option value="sql1">192.168.3.10 (MySQL Server 1)</option>
+          <option value="sql2">192.168.3.11 (MySQL Server 2)</option>
+          <option value="cloud-sql">10.0.2.10 (Cloud DB)</option>
+
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+            <div class="flex items-center justify-end gap-4 pb-12">
+                <button type="button" class="px-6 py-2.5 rounded-lg text-sm font-semibold text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">Annuler</button>
+                <button name="Submit" type="submit" value="" class="px-8 py-2.5 rounded-lg bg-primary text-white text-sm font-bold shadow-lg shadow-primary/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                    Continuer
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+<script>
+    // Logique interactive pour la redirection
+    function toggleForward(checkbox) {
+        const content = document.getElementById('forwarding-content');
+        if (checkbox.checked) {
+            content.classList.remove('opacity-40', 'pointer-events-none');
+        } else {
+            content.classList.add('opacity-40', 'pointer-events-none');
+        }
+    }
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+        const forwardCheckbox = document.getElementById('url_forwarding_yes');
+        if(forwardCheckbox) toggleForward(forwardCheckbox);
+    });
+</script>
+   
+    
+</div>
+</main>
+</div>
+</div>
+<script>
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    mobileMenuToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+        sidebarOverlay.classList.toggle('hidden');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarOverlay.classList.add('hidden');
+    });
+</script>
+</body>
+</html>
